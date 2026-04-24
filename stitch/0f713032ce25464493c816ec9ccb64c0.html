@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BASİT - Stopwatch</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "outline-variant": "#3d4a3d",
+                        "error-container": "#93000a",
+                        "surface-dim": "#0b1326",
+                        "secondary-container": "#0566d9",
+                        "on-background": "#dae2fd",
+                        "surface-variant": "#2d3449",
+                        "on-secondary-fixed-variant": "#004395",
+                        "surface-container": "#171f33",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#ffb4ae",
+                        "on-secondary": "#002e6a",
+                        "on-secondary-container": "#e6ecff",
+                        "inverse-surface": "#dae2fd",
+                        "on-primary-container": "#004b1e",
+                        "surface-container-low": "#131b2e",
+                        "on-tertiary-fixed": "#410004",
+                        "surface": "#0b1326",
+                        "primary-container": "#22c55e",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary": "#68000a",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-primary": "#003915",
+                        "surface-container-high": "#222a3d",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-surface": "#dae2fd",
+                        "primary-fixed": "#6bff8f",
+                        "surface-tint": "#4ae176",
+                        "primary": "#4be277",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-tertiary-container": "#860011",
+                        "tertiary-container": "#ff8a83",
+                        "inverse-on-surface": "#283044",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "outline": "#869585",
+                        "inverse-primary": "#006e2f",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#bccbb9",
+                        "background": "#0b1326",
+                        "secondary": "#adc6ff",
+                        "on-secondary-fixed": "#001a42",
+                        "surface-bright": "#31394d",
+                        "on-primary-fixed": "#002109"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        .glass-panel {
+            background: rgba(5, 102, 217, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(134, 149, 133, 0.15);
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #4be277, #22c55e);
+            box-shadow: 0 16px 32px rgba(74, 225, 118, 0.08);
+        }
+        .btn-stop {
+            background-color: #ff8a83;
+            color: #860011;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-[#0b1326] text-[#4be277] font-['Space_Grotesk'] tracking-tight docked full-width top-0 flex justify-between items-center w-full px-8 py-6 max-w-none shadow-none" style="background-color: #0b1326;">
+<div class="text-2xl font-black tracking-widest text-[#4be277]">
+            BASİT
+        </div>
+<div class="hidden md:flex gap-6 items-center">
+<nav class="flex gap-6 items-center">
+<a class="text-[#4be277] font-medium transition-colors duration-300" href="#">Timer</a>
+<a class="text-slate-400 hover:text-[#4be277] font-medium transition-colors duration-300" href="#">History</a>
+<a class="text-slate-400 hover:text-[#4be277] font-medium transition-colors duration-300" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex gap-4 items-center">
+<button aria-label="history" class="hover:text-[#4be277] text-slate-400 transition-colors duration-300 scale-95 active:duration-100 flex items-center justify-center w-10 h-10 rounded-full">
+<span class="material-symbols-outlined text-2xl">history</span>
+</button>
+<button aria-label="settings" class="hover:text-[#4be277] text-slate-400 transition-colors duration-300 scale-95 active:duration-100 flex items-center justify-center w-10 h-10 rounded-full">
+<span class="material-symbols-outlined text-2xl">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-6 pb-24 md:pb-6 mt-16 md:mt-0 w-full max-w-4xl mx-auto">
+<!-- Timer Display Zone -->
+<section class="w-full flex flex-col items-center justify-center mb-16 relative">
+<div class="bg-surface-container-low rounded-3xl p-12 w-full flex flex-col items-center justify-center relative overflow-hidden group">
+<!-- Ambient Glow Behind Timer -->
+<div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+<div class="w-[300px] h-[300px] bg-primary rounded-full blur-[100px]"></div>
+</div>
+<div class="text-primary-fixed-dim font-mono text-sm tracking-widest mb-4 uppercase opacity-80 z-10">
+                    Geçen Süre
+                </div>
+<div class="font-mono text-[4rem] sm:text-[5rem] md:text-[6rem] lg:text-[7rem] font-bold text-on-surface leading-none tracking-tighter tabular-nums z-10 drop-shadow-lg">
+                    00:00:00<span class="text-surface-variant">,00</span>
+</div>
+</div>
+</section>
+<!-- Kinetic Action Controls -->
+<section class="w-full flex justify-center gap-6 items-center">
+<button class="glass-panel text-on-surface font-label font-semibold rounded-xl px-8 py-4 w-32 flex items-center justify-center hover:bg-secondary-container/80 transition-all duration-300">
+                LAP
+            </button>
+<button class="btn-start text-white font-headline font-bold text-2xl rounded-[1.5rem] px-12 py-6 w-48 flex items-center justify-center hover:scale-[1.02] active:scale-95 transition-all duration-300">
+                BAŞLAT
+            </button>
+<button class="bg-surface-container-highest text-on-surface-variant font-label font-semibold rounded-xl px-8 py-4 w-32 flex items-center justify-center hover:bg-surface-variant transition-all duration-300">
+                SIFIRLA
+            </button>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-[#0b1326]/80 backdrop-blur-xl docked full-width bottom-0 z-50 shadow-[0_-16px_32px_rgba(11,19,38,0.08)] fixed left-0 w-full flex justify-around items-center px-4 py-3">
+<a class="flex flex-col items-center justify-center bg-[#4be277]/10 text-[#4be277] rounded-xl px-4 py-2 Active: scale-90 transition-all" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">timer</span>
+<span class="font-['Space_Grotesk'] font-medium text-[10px]">Timer</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-2 hover:bg-slate-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">history</span>
+<span class="font-['Space_Grotesk'] font-medium text-[10px]">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-2 hover:bg-slate-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">settings</span>
+<span class="font-['Space_Grotesk'] font-medium text-[10px]">Settings</span>
+</a>
+</nav>
+</body></html>

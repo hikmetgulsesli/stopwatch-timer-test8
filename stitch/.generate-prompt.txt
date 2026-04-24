@@ -1,0 +1,230 @@
+# Basit Stopwatch — Ürün Gereksinimleri Dokümanı (PRD)
+
+## 1. Genel Bakış
+
+**Uygulama Adı:** Basit Stopwatch
+**Tür:** Web tabanlı kronometre uygulaması (SPA — Single Page Application)
+**Özet:** Kullanıcıların zaman aralıklarını ölçmelerine olanak tanıyan, Başlat / Durdur / Sıfırla fonksiyonlarına sahip minimal ve performanslı bir kronometre uygulamasıdır. Uygulama tarayıcıda çalışır ve herhangi bir sunucu bağımlılığı yoktur.
+**Hedef Kitle:** Günlük hayatında geçen süreyi ölçmek isteyen herkes — öğrenciler, sporcular, profesyoneller, hobici kullanıcılar. Hedef kitle öncelikli olarak Türkçe konuşan kullanıcılardır ve tüm arayüz Türkçe'dir.
+
+---
+
+## 2. Hedefler
+
+1. **Kolay Kullanım:** Tek tıkla kronometreyi başlat, durdur veya sıfırla. Kullanıcı hiçbir aşamada zorlanmamalı.
+2. **Anlık Geri Bildirim:** Zaman bilgisi her an güncellenir; duraklatıldığında kalan süre korunur.
+3. **Hızlı Yükleme:** Uygulama ilk açılışta 2 saniyeden kısa sürede kullanıcıya hazır his vermeli.
+4. **Erişilebilir Tasarım:** WCAG 2.1 AA standartlarına uygun, klavye ile tam navigasyon ve ekran okuyucu desteği.
+5. **Mobil Uyumlu:** 320px genişlikten 1920px'e kadar tüm ekranlarda sorunsuz çalışmalı.
+6. **Yerel Depolama:** Son kronometre durumu (varsa) tarayıcı localStorage ile korunur.
+
+---
+
+## 3. Tech Stack Detayı
+
+| Katman | Seçim |
+|--------|-------|
+| **Framework** | React 18 + TypeScript |
+| **Build Tool** | Vite |
+| **Styling** | CSS Modules (scoped, component-level) |
+| **State Management** | React useState + useRef (hooks tabanlı) |
+| **Routing** | Yok (tek sayfa uygulama) |
+| **Storage** | localStorage (ayar ve son durum için) |
+| **Icon Library** | Lucide React (SVG tabanlı, erişilebilir) |
+| **Font** | Google Fonts — JetBrains Mono (monospace, dijital saat görünümü) |
+
+### Teknik Notlar
+- Timer mantığı `setInterval` (100ms aralıkla) ile sürdürülür.
+- Kronometre durdurulduğunda interval temizlenir; başlatıldığında kaldığı yerden devam eder.
+- `performance.now()` veya `Date.now()` bazlı zaman hesaplaması kullanılır.
+
+---
+
+## 4. Fonksiyonel Gereksinimler
+
+### 4.1 Kronometre Kontrolü
+
+**Başlat (Yeşil Buton):**
+- Kronometre çalışmıyorsa başlatır.
+- Kronometre zaten çalışıyorsa buton "Durdur" olarak değişir.
+- Başlatıldığında bir sonraki duraklatmada kaldığı yerden devam edecek şekilde elapsed time korunur.
+
+**Durdur (Kırmızı Buton):**
+- Kronometreyi durdurur ve geçen süreyi freeze eder.
+- Durdurulmuş süre üzerinde herhangi bir değişiklik yapılmaz.
+
+**Sıfırla (Gri Buton):**
+- Kronometreyi durdurur (eğer çalışıyorsa) ve süreyi 00:00:00,00'e sıfırlar.
+- Lap kayıtlarını da temizler.
+- "Sıfırlandı" toast mesajı gösterilir.
+
+**Lap Kaydet (Mavi Buton):**
+- Mevcut süreyi lap olarak kaydeder.
+- Kronometre çalışırken veya durdurulmuşken kullanılabilir.
+- En fazla 50 lap kaydı desteklenir.
+
+### 4.2 Zaman Gösterimi
+
+- Format: **SS:DD:MS,,şş** şeklinde (Saat:Dakika:Saniye,Santi-Saniye)
+  - Saat (HH): 00–23
+  - Dakika (DD): 00–59
+  - Saniye (SS): 00–59
+  - Santi-saniye (şş): 00–99 (100ms hassasiyet)
+- Dijital saat görünümü, JetBrains Mono monospace font ile sabit genişlikte karakter.
+- Büyük kart içinde merkezi olarak konumlandırılır.
+
+### 4.3 Klavye Kısayolları
+
+| Tuş | Eylem |
+|-----|-------|
+| `Space` | Başlat / Durdur toggle |
+| `R` | Sıfırla |
+| `L` | Lap kaydet |
+| `Esc` | Odaklanmayı temizle |
+
+### 4.4 Hata Mesajları (Türkçe)
+
+- "Lütfen tarayıcınızın localStorage özelliğini etkinleştirin."
+- "Kronometre başlatılamadı. Lütfen sayfayı yenileyin."
+
+---
+
+## 5. Veri Modeli
+
+### TimerState
+```typescript
+interface TimerState {
+  elapsedMs: number;       // Toplam geçen süre (milisaniye)
+  isRunning: boolean;      // Kronometre çalışıyor mu?
+  laps: LapRecord[];       // Lap kayıtları dizisi
+}
+```
+
+### LapRecord
+```typescript
+interface LapRecord {
+  id: string;             // Benzersiz lap ID
+  index: number;          // Lap sıra numarası (1'den başlar)
+  totalMs: number;        // Toplam geçen süre
+  splitMs: number;        // Bir önceki lap ile fark
+}
+```
+
+### localStorage
+```json
+{ "stopwatch_state": { "elapsedMs": 0, "laps": [] } }
+```
+
+---
+
+## 6. UI/UX Gereksinimler
+
+### 6.1 Design System — Playful Minimal
+
+**Renk Paleti:**
+
+| Rol | Hex | Kullanım |
+|-----|-----|----------|
+| Primary (Start) | #22C55E | Başlat butonu |
+| Danger (Stop) | #EF4444 | Durdur butonu |
+| Info (Lap) | #3B82F6 | Lap butonu |
+| Neutral (Reset) | #6B7280 | Sıfırla butonu |
+| Background | #0F172A | Sayfa arka planı |
+| Surface | #1E293B | Kart yüzeyleri |
+| Text Primary | #F8FAFC | Ana metin |
+| Text Secondary | #94A3B8 | İkincil metin |
+
+**Tipografi:**
+- Zaman: JetBrains Mono, 64px, Bold
+- Buton: Inter, 16px, SemiBold
+- Lap: JetBrains Mono, 14px
+
+**Icon Library:** Lucide React (Play, Square, RotateCcw, Flag)
+
+### 6.2 Spacing & Components
+
+**Spacing:** 4 / 8 / 16 / 24 / 32 / 48 / 64 px  
+**Border Radius:** Buton 12px, Kart 16px, Lap 8px  
+**Shadow:** `0 4px 24px rgba(0,0,0,0.3)`  
+**Buton:** min 80px genişlik, 48px yükseklik, 44px touch hedefi minimum
+
+---
+
+## 7. Non-Functional Requirements
+
+### 7.1 Performans
+- İlk yükleme < 2s
+- Bundle < 100KB (gzip)
+- Timer hassasiyeti: 100ms
+
+### 7.2 Erişilebilirlik (WCAG 2.1 AA)
+- Tüm butonlar aria-label ile
+- Kontrast >= 4.5:1 (text), 3:1 (large)
+- Touch hedefleri >= 44x44px
+- Klavye navigasyonu: Tab/Enter/Space/Esc
+
+### 7.3 Tarayıcı Desteği
+- Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- iOS Safari 14+, Android Chrome 90+
+- Responsive: 320px–1920px
+
+---
+
+## 8. Proje Yapısı
+
+```
+src/
+├── components/
+│   ├── TimerDisplay/
+│   ├── ControlButtons/
+│   ├── LapList/
+│   └── Toast/
+├── hooks/
+│   ├── useStopwatch.ts
+│   └── useLocalStorage.ts
+├── utils/
+│   ├── formatTime.ts
+│   └── storage.ts
+├── types/
+│   └── index.ts
+├── App.tsx
+├── App.module.css
+├── main.tsx
+└── index.css
+```
+
+---
+
+## 9. Window State (Testing)
+
+```typescript
+window.app = {
+  state: 'idle',
+  elapsedMs: 0,
+  laps: [],
+  actions: { start, stop, reset, lap }
+}
+```
+
+---
+
+## 10. Ekranlar
+
+| # | Ekran Adı | Tür | Açıklama |
+|---|-----------|-----|----------|
+| 1 | Ana Kronometre Ekranı | main | Dijital zaman göstergesi + Başlat/Durdur/Sıfırla/Lap butonları |
+| 2 | Lap Listesi | list-panel | Kaydedilen lap sürelerinin listesi |
+| 3 | Boş Durum | empty-state | "Henüz lap kaydedilmedi" mesajı |
+| 4 | Başarı Toast | feedback | "Sıfırlandı" / "Lap kaydedildi" toast |
+| 5 | Klavye Kısayolu Tooltip | tooltip | ? tuşu ile açılan kısayollar kartı |
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.

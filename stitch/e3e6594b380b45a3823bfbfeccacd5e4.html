@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tur Kayıtları - BASİT</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;700&amp;family=Space+Grotesk:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Ambient shadow utility */
+        .ambient-shadow {
+            box-shadow: 0 16px 32px rgba(74, 225, 118, 0.08); /* surface-tint */
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "outline-variant": "#3d4a3d",
+                        "error-container": "#93000a",
+                        "surface-dim": "#0b1326",
+                        "secondary-container": "#0566d9",
+                        "on-background": "#dae2fd",
+                        "surface-variant": "#2d3449",
+                        "on-secondary-fixed-variant": "#004395",
+                        "surface-container": "#171f33",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#ffb4ae",
+                        "on-secondary": "#002e6a",
+                        "on-secondary-container": "#e6ecff",
+                        "inverse-surface": "#dae2fd",
+                        "on-primary-container": "#004b1e",
+                        "surface-container-low": "#131b2e",
+                        "on-tertiary-fixed": "#410004",
+                        "surface": "#0b1326",
+                        "primary-container": "#22c55e",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary": "#68000a",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-primary": "#003915",
+                        "surface-container-high": "#222a3d",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-surface": "#dae2fd",
+                        "primary-fixed": "#6bff8f",
+                        "surface-tint": "#4ae176",
+                        "primary": "#4be277",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-tertiary-container": "#860011",
+                        "tertiary-container": "#ff8a83",
+                        "inverse-on-surface": "#283044",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "outline": "#869585",
+                        "inverse-primary": "#006e2f",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#bccbb9",
+                        "background": "#0b1326",
+                        "secondary": "#adc6ff",
+                        "on-secondary-fixed": "#001a42",
+                        "surface-bright": "#31394d",
+                        "on-primary-fixed": "#002109"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen pb-24 md:pb-0 antialiased selection:bg-primary/20 selection:text-primary">
+<!-- TopAppBar (Web/Desktop Cluster & Mobile Header) -->
+<header class="bg-[#0b1326] flex justify-between items-center w-full px-8 py-6 max-w-none sticky top-0 z-40" style="background-image: linear-gradient(to bottom, #0b1326 80%, transparent);">
+<div class="text-2xl font-black tracking-widest text-[#4be277] font-['Space_Grotesk'] tracking-tight">
+            BASİT
+        </div>
+<div class="hidden md:flex items-center gap-6">
+<button class="text-slate-400 hover:text-[#4be277] transition-colors duration-300 scale-95 active:duration-100 flex items-center gap-2">
+<span class="material-symbols-outlined">timer</span>
+<span class="font-label text-sm font-semibold">Timer</span>
+</button>
+<button class="text-[#4be277] hover:text-[#4be277] transition-colors duration-300 scale-95 active:duration-100 flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label text-sm font-semibold">History</span>
+</button>
+<button class="text-slate-400 hover:text-[#4be277] transition-colors duration-300 scale-95 active:duration-100 flex items-center gap-2">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label text-sm font-semibold">Settings</span>
+</button>
+</div>
+<div class="md:hidden flex items-center gap-4 text-slate-400">
+<span class="material-symbols-outlined hover:text-[#4be277] transition-colors duration-300 scale-95 active:duration-100 cursor-pointer">history</span>
+<span class="material-symbols-outlined hover:text-[#4be277] transition-colors duration-300 scale-95 active:duration-100 cursor-pointer">settings</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-3xl mx-auto px-6 pt-16">
+<!-- Editorial Header Section (Asymmetric) -->
+<div class="flex items-end justify-between mb-12">
+<h1 class="font-display text-5xl md:text-6xl font-bold text-on-surface tracking-tight leading-none">
+                Tur<br/>
+<span class="text-surface-variant text-4xl md:text-5xl">Kayıtları</span>
+</h1>
+<!-- Glassmorphic Secondary Button (Tucked to the right) -->
+<button class="bg-secondary-container/60 backdrop-blur-xl border border-outline-variant/15 text-on-surface px-6 py-3 rounded-xl font-label text-sm font-semibold hover:bg-secondary-container/80 transition-all active:scale-95 flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[20px]">delete_sweep</span>
+                Temizle
+            </button>
+</div>
+<!-- Lap List (Bento-inspired stacked cards, no-line rule) -->
+<div class="flex flex-col gap-4">
+<!-- Lap Card 4 -->
+<div class="bg-surface-container-low rounded-2xl p-5 flex items-center justify-between group hover:bg-surface-container transition-colors duration-300">
+<div class="flex items-center gap-5">
+<!-- Embedded Lap Index -->
+<div class="bg-surface-container-highest rounded-xl w-14 h-14 flex items-center justify-center font-mono text-xl font-bold text-on-surface shadow-inner">
+                        #4
+                    </div>
+<div class="flex flex-col">
+<span class="font-label text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Fark</span>
+<span class="font-mono text-sm text-on-surface/70">+00:45.23</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Toplam</span>
+<span class="font-mono text-xl md:text-2xl font-bold text-primary tracking-tight">04:12.89</span>
+</div>
+</div>
+<!-- Lap Card 3 -->
+<div class="bg-surface-container-low rounded-2xl p-5 flex items-center justify-between group hover:bg-surface-container transition-colors duration-300">
+<div class="flex items-center gap-5">
+<div class="bg-surface-container-highest rounded-xl w-14 h-14 flex items-center justify-center font-mono text-xl font-bold text-on-surface shadow-inner">
+                        #3
+                    </div>
+<div class="flex flex-col">
+<span class="font-label text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Fark</span>
+<span class="font-mono text-sm text-on-surface/70">+01:02.15</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Toplam</span>
+<span class="font-mono text-xl md:text-2xl font-bold text-primary tracking-tight">03:27.66</span>
+</div>
+</div>
+<!-- Lap Card 2 (Fastest Lap Highlight - using tonal shift instead of borders) -->
+<div class="bg-surface-container-low rounded-2xl p-5 flex items-center justify-between group hover:bg-surface-container transition-colors duration-300 relative overflow-hidden">
+<!-- Subtle indicator for best lap -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary/50"></div>
+<div class="flex items-center gap-5">
+<div class="bg-surface-container-highest rounded-xl w-14 h-14 flex items-center justify-center font-mono text-xl font-bold text-on-surface shadow-inner">
+                        #2
+                    </div>
+<div class="flex flex-col">
+<span class="font-label text-[10px] font-semibold text-primary uppercase tracking-widest mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">bolt</span> En İyi
+                        </span>
+<span class="font-mono text-sm text-primary/80">+00:42.10</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Toplam</span>
+<span class="font-mono text-xl md:text-2xl font-bold text-primary tracking-tight">02:25.51</span>
+</div>
+</div>
+<!-- Lap Card 1 -->
+<div class="bg-surface-container-low rounded-2xl p-5 flex items-center justify-between group hover:bg-surface-container transition-colors duration-300">
+<div class="flex items-center gap-5">
+<div class="bg-surface-container-highest rounded-xl w-14 h-14 flex items-center justify-center font-mono text-xl font-bold text-on-surface shadow-inner">
+                        #1
+                    </div>
+<div class="flex flex-col">
+<span class="font-label text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Fark</span>
+<span class="font-mono text-sm text-on-surface/70">--:--.--</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest mb-1">Toplam</span>
+<span class="font-mono text-xl md:text-2xl font-bold text-primary tracking-tight">01:43.41</span>
+</div>
+</div>
+</div>
+<!-- Bottom spacing for scroll clearance -->
+<div class="h-16 w-full"></div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-[#0b1326]/80 backdrop-blur-xl shadow-[0_-16px_32px_rgba(11,19,38,0.08)] z-50">
+<!-- Tab 0: Timer (Inactive) -->
+<div class="flex flex-col items-center justify-center text-slate-500 px-4 py-2 hover:bg-slate-800/50 transition-colors duration-300 rounded-xl cursor-pointer">
+<span class="material-symbols-outlined mb-1 text-[20px]">timer</span>
+<span class="font-['Space_Grotesk'] font-medium text-[10px]">Timer</span>
+</div>
+<!-- Tab 1: History (Active) -->
+<div class="flex flex-col items-center justify-center bg-[#4be277]/10 text-[#4be277] rounded-xl px-4 py-2 scale-90 transition-all cursor-default">
+<span class="material-symbols-outlined mb-1 text-[20px]" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-['Space_Grotesk'] font-medium text-[10px]">History</span>
+</div>
+<!-- Tab 2: Settings (Inactive) -->
+<div class="flex flex-col items-center justify-center text-slate-500 px-4 py-2 hover:bg-slate-800/50 transition-colors duration-300 rounded-xl cursor-pointer">
+<span class="material-symbols-outlined mb-1 text-[20px]">settings</span>
+<span class="font-['Space_Grotesk'] font-medium text-[10px]">Settings</span>
+</div>
+</nav>
+</body></html>
